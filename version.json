@@ -1,0 +1,10 @@
+{
+ "code": 25,
+ "name": "0.7.25",
+ "minSdk": 29,
+ "size": 102839717,
+ "sha256": "d44cb3715f638f6cd9dd6b6114f177e57a27a9c681d7d9ea9a713474f7cf2b22",
+ "url": "https://raw.githubusercontent.com/MohammedEOA/naqi-app/8f10c521f0468263ae045e0a6ab693ca93fec20f/naqi.apk",
+ "ar": "تنقية الفيديو والصوت في أعلى الشاشة، وجولة تعريفية، وسلة لإخفاء الزر العائم، وبحث عن التطبيقات، ولغات جديدة، واستهلاك أقل للبطارية عند الصمت.",
+ "en": "Clean files right from the top of the screen, a short tour, a bin to hide the floating button, app search, new languages, and less battery use in silence."
+}
