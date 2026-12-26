@@ -54,7 +54,12 @@ async function clean(file, handle) {
   if (acodec === 'aac' && !await mb.canEncodeAudio('aac', { numberOfChannels: 2, sampleRate: RATE })) registerAacEncoder();
 
   say('step', { text: 'يجهّز المحرك…' });
-  engine ||= await loadVoices(/Android|iPhone|iPad/.test(navigator.userAgent) || navigator.deviceMemory < 8 ? 256 : 512);
+  let shown = -1;
+  engine ||= await loadVoices(/Android|iPhone|iPad/.test(navigator.userAgent) || navigator.deviceMemory < 8 ? 256 : 512, done => {
+    if (Math.floor(done * 100) === shown) return;
+    shown = Math.floor(done * 100);
+    say('load', { done });
+  });
 
   const target = handle ? new mb.StreamTarget(await handle.createWritable(), { chunked: true }) : new mb.BufferTarget();
   const output = new mb.Output({ format, target });

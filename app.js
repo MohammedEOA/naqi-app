@@ -3,13 +3,13 @@ let file, worker, url, busy = false;
 
 // On the website: the person may keep the page for use without a connection. A service worker serves what was kept, and
 // gives the page the headers that let the engine use several processor cores. The Windows program needs neither.
-const CACHE = 'naqi-web-2'; // the same name as in coi.js; a new one whenever a file changes
+const CACHE = 'naqi-web-2'; // the same name as in coi.js; a new one whenever a large file changes
 const FILES = {
   './': 3472,
-  'app.js': 5933,
-  'clean.js': 6609,
+  'app.js': 6764,
+  'clean.js': 6755,
   'dsp.js': 13391,
-  'load.js': 1471,
+  'load.js': 2426,
   'icon.png': 2782,
   'licences.txt': 18514,
   'vendor/mediabunny.min.mjs': 767157,
@@ -110,6 +110,12 @@ $('go').onclick = async () => {
   worker.onerror = e => fail(e.message || 'تعذر تشغيل المحرك.');
   worker.onmessage = ({ data: m }) => {
     if (m.kind === 'step') $('step').textContent = m.text;
+    if (m.kind === 'load') {
+      $('step').textContent = m.done < 1 ? 'يجلب محرك العزل…' : 'يشغّل المحرك… قد يستغرق لحظات.';
+      if (m.done < 1) { $('bar').value = m.done; $('left').textContent = `${Math.floor(m.done * 100)}%`; }
+      else { $('bar').removeAttribute('value'); $('left').textContent = ''; }
+    }
+    if (m.kind === 'step') { $('bar').removeAttribute('value'); $('left').textContent = ''; }
     if (m.kind === 'progress') {
       $('bar').value = m.done;
       $('left').textContent = `${Math.floor(m.done * 100)}%` + (m.left ? `، بقي نحو ${clock(m.left)}` : '');

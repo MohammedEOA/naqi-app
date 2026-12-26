@@ -8,8 +8,33 @@ ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.max(1, Math.min(/Andro
 ort.env.logLevel = 'error';
 const file = async n => new Uint8Array(await (await fetch(new URL('./models/' + n, import.meta.url))).arrayBuffer());
 
-export async function loadVoices(frames = 128) {
-  const net = await file('voices.onnx');
+const WASM = 28747738, MODEL = 19748598;
+
+// The two large files, fetched here so that the page can show how far it is.
+async function engineFiles(progress) {
+  const list = [['./ort/ort-wasm-simd-threaded.asyncify.wasm', WASM], ['./models/voices.onnx', MODEL]], out = [];
+  const total = WASM + MODEL;
+  let got = 0;
+  for (const [name, size] of list) {
+    const r = await fetch(new URL(name, import.meta.url));
+    if (!r.ok) throw new Error('تعذر جلب المحرك. تأكد من الإنترنت.');
+    const reader = r.body.getReader(), data = new Uint8Array(size);
+    let at = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      data.set(value, at); at += value.length; got += value.length;
+      progress(Math.min(1, got / total));
+    }
+    out.push(data.subarray(0, at));
+  }
+  return out;
+}
+
+export async function loadVoices(frames = 128, progress) {
+  let net;
+  if (progress) [ort.env.wasm.wasmBinary, net] = await engineFiles(progress);
+  else net = await file('voices.onnx');
   let session, gpu = false;
   if (navigator.gpu && await navigator.gpu.requestAdapter().catch(() => null)) {
     try { session = await ort.InferenceSession.create(net, { executionProviders: ['webgpu'] }); gpu = true; } catch (e) { console.warn(e); }
