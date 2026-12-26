@@ -1,9 +1,18 @@
 const $ = id => document.getElementById(id);
 let file, worker, url, busy = false;
 
-// Gives the page the headers that let the engine use several processor cores, where the server cannot.
-if (!window.crossOriginIsolated && 'serviceWorker' in navigator && !sessionStorage.coi) {
-  navigator.serviceWorker.register('coi.js').then(() => navigator.serviceWorker.ready).then(() => { sessionStorage.coi = 1; location.reload(); }).catch(() => {});
+// On the website: a service worker keeps the files for use without a connection, and gives the page the headers that
+// let the engine use several processor cores. The Windows program needs neither.
+if (location.hostname !== '127.0.0.1' && 'serviceWorker' in navigator) {
+  const sw = navigator.serviceWorker;
+  sw.onmessage = e => {
+    $('offline').textContent = e.data.kept ? 'الصفحة محفوظة، وتعمل دون إنترنت. أضفها إلى المفضلة.' : 'لم تُحفظ للعمل دون إنترنت. أعد فتحها وأنت متصل.';
+  };
+  sw.register('coi.js').then(() => sw.ready).then(async r => {
+    if (!window.crossOriginIsolated && !sessionStorage.coi) { sessionStorage.coi = 1; location.reload(); return; }
+    $('offline').textContent = 'تُحفظ الصفحة للعمل دون إنترنت… أبقها مفتوحة.';
+    r.active.postMessage('keep');
+  }).catch(() => {});
 }
 
 function pick(f) {
