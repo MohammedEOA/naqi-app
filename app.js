@@ -1,17 +1,76 @@
 const $ = id => document.getElementById(id);
 let file, worker, url, busy = false;
 
-// On the website: a service worker keeps the files for use without a connection, and gives the page the headers that
-// let the engine use several processor cores. The Windows program needs neither.
-if (location.hostname !== '127.0.0.1' && 'serviceWorker' in navigator) {
-  const sw = navigator.serviceWorker;
-  sw.onmessage = e => {
-    $('offline').textContent = e.data.kept ? 'الصفحة محفوظة، وتعمل دون إنترنت. أضفها إلى المفضلة.' : 'لم تُحفظ للعمل دون إنترنت. أعد فتحها وأنت متصل.';
-  };
-  sw.register('coi.js').then(() => sw.ready).then(async r => {
+// On the website: the person may keep the page for use without a connection. A service worker serves what was kept, and
+// gives the page the headers that let the engine use several processor cores. The Windows program needs neither.
+const CACHE = 'naqi-web-2'; // the same name as in coi.js; a new one whenever a file changes
+const FILES = {
+  './': 3472,
+  'app.js': 5933,
+  'clean.js': 6609,
+  'dsp.js': 13391,
+  'load.js': 1471,
+  'icon.png': 2782,
+  'licences.txt': 18514,
+  'vendor/mediabunny.min.mjs': 767157,
+  'vendor/aac.mjs': 1132922,
+  'ort/ort.webgpu.min.mjs': 70742,
+  'ort/ort-wasm-simd-threaded.asyncify.mjs': 53457,
+  'ort/ort-wasm-simd-threaded.asyncify.wasm': 28747738,
+  'models/voices.onnx': 19748598,
+};
+
+async function missing() {
+  const cache = await caches.open(CACHE), out = [];
+  for (const f of Object.keys(FILES)) if (!await cache.match(new URL(f, location.href))) out.push(f);
+  return out;
+}
+
+async function keep() {
+  const bar = $('keepbar'), note = $('keepnote'), button = $('keep');
+  button.hidden = true; bar.hidden = false;
+  let lock;
+  try { lock = await navigator.wakeLock?.request('screen'); } catch {}
+  try {
+    navigator.storage?.persist?.();
+    const cache = await caches.open(CACHE), left = await missing();
+    const total = Object.values(FILES).reduce((a, b) => a + b, 0);
+    let got = total - left.reduce((a, f) => a + FILES[f], 0);
+    const show = () => {
+      const done = Math.min(0.99, got / total);
+      bar.value = done; note.textContent = `يحفظ… ${Math.floor(done * 100)}% — أبقِ الصفحة مفتوحة.`;
+    };
+    show();
+    for (const f of left) {
+      const url = new URL(f, location.href), r = await fetch(url, { cache: 'no-cache' });
+      if (!r.ok) throw new Error(r.status);
+      const reader = r.body.getReader(), parts = [];
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        parts.push(value); got += value.length; show();
+      }
+      await cache.put(url, new Response(new Blob(parts), { headers: { 'content-type': r.headers.get('content-type') || '' } }));
+    }
+    kept();
+  } catch {
+    button.hidden = false; button.textContent = 'أكمل الحفظ'; bar.hidden = true;
+    note.textContent = 'توقف الحفظ. تأكد من الإنترنت ومساحة الجهاز ثم اضغط مرة أخرى؛ ما حُفظ لا يُعاد تنزيله.';
+  }
+  lock?.release();
+}
+
+function kept() {
+  $('keep').hidden = $('keepbar').hidden = true;
+  $('keepnote').textContent = '✓ الصفحة محفوظة وتعمل دون إنترنت. أضفها إلى المفضلة.';
+}
+
+if (location.hostname !== '127.0.0.1' && 'serviceWorker' in navigator && window.caches) {
+  navigator.serviceWorker.register('coi.js').then(() => navigator.serviceWorker.ready).then(async () => {
     if (!window.crossOriginIsolated && !sessionStorage.coi) { sessionStorage.coi = 1; location.reload(); return; }
-    $('offline').textContent = 'تُحفظ الصفحة للعمل دون إنترنت… أبقها مفتوحة.';
-    r.active.postMessage('keep');
+    $('keeping').hidden = false;
+    $('keep').onclick = keep;
+    if (!(await missing()).length) kept();
   }).catch(() => {});
 }
 

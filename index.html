@@ -28,6 +28,11 @@
 </head>
 <body>
 <main>
+  <section id="keeping" hidden>
+    <button id="keep">احفظها للعمل دون إنترنت (نحو 30 ميجابايت)</button>
+    <progress id="keepbar" max="1" hidden></progress>
+    <p class="soft" id="keepnote" role="status"></p>
+  </section>
   <h1>نقي</h1>
   <p>يحذف الموسيقى من الفيديو أو المقطع الصوتي، ويبقي الكلام والإنشاد. الصورة تبقى كما هي.</p>
   <p class="soft">ملفك لا يُرفع إلى أي خادم: المعالجة كلها داخل جهازك.</p>
@@ -54,8 +59,7 @@
   </section>
 
   <p id="error" role="alert"></p>
-  <p class="soft" id="offline" role="status"></p>
-  <p class="soft">يعمل على كروم وإيدج في الكمبيوتر. لا تغلق الصفحة أثناء المعالجة. <a href="licences.txt">التراخيص</a></p>
+  <p class="soft">يعمل على كروم وإيدج، وهو على الكمبيوتر أسرع من الجوال. لا تغلق الصفحة أثناء المعالجة. <a href="licences.txt">التراخيص</a></p>
 </main>
 <script type="module" src="app.js"></script>
 </body>
