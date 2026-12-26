@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نقي — إزالة الموسيقى من الفيديو</title>
+<link rel="icon" href="icon.png">
+<style>
+  :root { color-scheme: light dark; --bg: #f3f7f5; --card: #fff; --ink: #10231d; --soft: #52665f; --g: #0f7b5f; --line: #b9cfc7; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0e1613; --card: #16221e; --ink: #e8f1ed; --soft: #9db2aa; --g: #2aa381; --line: #31473f; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.8 "Segoe UI", Tahoma, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 40px 18px; }
+  h1 { font-size: 40px; margin: 0; line-height: 1.3; }
+  p { margin: 8px 0; }
+  .soft { color: var(--soft); font-size: 15px; }
+  #drop { display: block; margin: 26px 0 14px; padding: 46px 20px; text-align: center; background: var(--card); border: 2px dashed var(--line); border-radius: 16px; cursor: pointer; }
+  #drop.over, #drop:focus-within { border-color: var(--g); }
+  #drop strong { display: block; font-size: 20px; }
+  #file { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  button, .btn { display: block; width: 100%; padding: 13px; border: 0; border-radius: 12px; background: var(--g); color: #fff; font: inherit; font-weight: 600; text-align: center; text-decoration: none; cursor: pointer; }
+  button:focus-visible, .btn:focus-visible { outline: 3px solid var(--ink); }
+  button.plain { background: transparent; color: var(--soft); font-weight: 400; margin-top: 8px; }
+  progress { width: 100%; height: 14px; accent-color: var(--g); }
+  video, audio { width: 100%; margin: 14px 0; border-radius: 12px; max-height: 60vh; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>نقي</h1>
+  <p>يحذف الموسيقى من الفيديو أو المقطع الصوتي، ويبقي الكلام والإنشاد. الصورة تبقى كما هي.</p>
+  <p class="soft">ملفك لا يُرفع إلى أي خادم: المعالجة كلها داخل جهازك.</p>
+
+  <label id="drop">
+    <strong id="name">اختر ملفًا أو اسحبه إلى هنا</strong>
+    <span class="soft">فيديو أو صوت</span>
+    <input type="file" id="file" accept="video/*,audio/*,.mkv">
+  </label>
+  <button id="go" hidden>احذف الموسيقى</button>
+
+  <section id="work" hidden>
+    <p id="step" role="status"></p>
+    <progress id="bar" max="1"></progress>
+    <p class="soft" id="left"></p>
+    <button class="plain" id="cancel">إلغاء</button>
+  </section>
+
+  <section id="result" hidden>
+    <p id="ready" role="status"></p>
+    <div id="preview"></div>
+    <a class="btn" id="save">احفظ الملف</a>
+    <button class="plain" id="again">ملف آخر</button>
+  </section>
+
+  <p id="error" role="alert"></p>
+  <p class="soft">يعمل على كروم وإيدج في الكمبيوتر. لا تغلق الصفحة أثناء المعالجة. <a href="licences.txt">التراخيص</a></p>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
