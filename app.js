@@ -5,11 +5,15 @@ let file, worker, url, busy = false;
 // gives the page the headers that let the engine use several processor cores. The Windows program needs neither.
 const CACHE = 'naqi-web-2'; // the same name as in coi.js; a new one whenever a large file changes
 const FILES = {
-  './': 3472,
-  'app.js': 6764,
+  './': 3634,
+  'app.js': 7141,
   'clean.js': 6755,
   'dsp.js': 13391,
   'load.js': 2426,
+  'manifest.webmanifest': 644,
+  'icon-192.png': 4185,
+  'icon-512.png': 7463,
+  'icon-maskable.png': 10372,
   'icon.png': 2782,
   'licences.txt': 18514,
   'vendor/mediabunny.min.mjs': 767157,
@@ -73,6 +77,12 @@ if (location.hostname !== '127.0.0.1' && 'serviceWorker' in navigator && window.
     if (!(await missing()).length) kept();
   }).catch(() => {});
 }
+
+// The browser offers installing when it is ready for it; the button passes that on.
+let offer;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); offer = e; $('install').hidden = false; });
+addEventListener('appinstalled', () => { $('install').hidden = true; });
+$('install').onclick = async () => { $('install').hidden = true; await offer.prompt(); };
 
 function pick(f) {
   if (!f || busy) return;

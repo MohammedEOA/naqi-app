@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>نقي — إزالة الموسيقى من الفيديو</title>
 <link rel="icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f7b5f">
 <style>
   :root { color-scheme: light dark; --bg: #f3f7f5; --card: #fff; --ink: #10231d; --soft: #52665f; --g: #0f7b5f; --line: #b9cfc7; }
   @media (prefers-color-scheme: dark) { :root { --bg: #0e1613; --card: #16221e; --ink: #e8f1ed; --soft: #9db2aa; --g: #2aa381; --line: #31473f; } }
@@ -21,6 +23,7 @@
   button, .btn { display: block; width: 100%; padding: 13px; border: 0; border-radius: 12px; background: var(--g); color: #fff; font: inherit; font-weight: 600; text-align: center; text-decoration: none; cursor: pointer; }
   button:focus-visible, .btn:focus-visible { outline: 3px solid var(--ink); }
   button.plain { background: transparent; color: var(--soft); font-weight: 400; margin-top: 8px; }
+  #install { margin-bottom: 10px; }
   progress { width: 100%; height: 14px; accent-color: var(--g); }
   video, audio { width: 100%; margin: 14px 0; border-radius: 12px; max-height: 60vh; }
   [hidden] { display: none !important; }
@@ -28,6 +31,7 @@
 </head>
 <body>
 <main>
+  <button id="install" hidden>ثبّت نقي كتطبيق</button>
   <section id="keeping" hidden>
     <button id="keep">احفظها للعمل دون إنترنت (نحو 30 ميجابايت)</button>
     <progress id="keepbar" max="1" hidden></progress>
