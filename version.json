@@ -1,10 +1,10 @@
 {
- "code": 25,
- "name": "0.7.25",
+ "code": 28,
+ "name": "0.7.28",
  "minSdk": 29,
- "size": 102839717,
- "sha256": "d44cb3715f638f6cd9dd6b6114f177e57a27a9c681d7d9ea9a713474f7cf2b22",
- "url": "https://raw.githubusercontent.com/MohammedEOA/naqi-app/8f10c521f0468263ae045e0a6ab693ca93fec20f/naqi.apk",
- "ar": "تنقية الفيديو والصوت في أعلى الشاشة، وجولة تعريفية، وسلة لإخفاء الزر العائم، وبحث عن التطبيقات، ولغات جديدة، واستهلاك أقل للبطارية عند الصمت.",
- "en": "Clean files right from the top of the screen, a short tour, a bin to hide the floating button, app search, new languages, and less battery use in silence."
+ "size": 102846805,
+ "sha256": "cbc83756a29a9e873104900ffb1dbd05d853e571cc9032063f6ef2f892d937e3",
+ "url": "https://raw.githubusercontent.com/MohammedEOA/naqi-app/4b0900498bd2d7ae8408650e1fbae05a4ab635ee/naqi.apk",
+ "ar": "تنقية الملفات تحفظ الكلام أفضل. التشغيل التلقائي يتوقف بعد خروجك من التطبيق أو قفل الجوال (ولو شغّلته بالزر فبعد دقيقتين). الجولة التعريفية تشرح مشاركة الفيديو من واتساب إلى «نقي». في الإعدادات: رابط «نقي» على الكمبيوتر، و«أرسل ملاحظة».",
+ "en": "File cleaning keeps more of the speech. Automatic start now stops after you leave the app or lock the phone. The tour shows how to share a video from WhatsApp to Naqi. New in settings: Naqi on a computer, and Send a note."
 }
