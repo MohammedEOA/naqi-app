@@ -1,0 +1,28 @@
+// Made by tools/desktop/files.py.
+export const FILES = {
+  './': 5324,
+  'app.js': 12958,
+  'clean.js': 10121,
+  'dsp.js': 13399,
+  'icon-192.png': 4185,
+  'icon-512.png': 7463,
+  'icon-maskable.png': 10372,
+  'icon.png': 2782,
+  'licences.txt': 18514,
+  'load.js': 2898,
+  'manifest.webmanifest': 1004,
+  'models/full.json': 7742,
+  'models/full.onnx': 10493337,
+  'models/light.json': 2902,
+  'models/light.onnx': 8722707,
+  'models/voices.onnx': 19748598,
+  'ort/ort-wasm-simd-threaded.asyncify.mjs': 53457,
+  'ort/ort-wasm-simd-threaded.asyncify.wasm': 28747738,
+  'ort/ort.webgpu.min.mjs': 70742,
+  'recording.js': 3724,
+  'speech-worker.js': 791,
+  'vendor/aac.mjs': 1132922,
+  'vendor/mediabunny.min.mjs': 767157,
+  'files.js': 1500,
+};
+export const MEGABYTES = 42;

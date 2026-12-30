@@ -1,4 +1,5 @@
-// Service worker: serves what the person chose to keep, and adds cross-origin isolation headers.
+// Service worker: serves what the person chose to keep, adds cross-origin isolation headers, and takes files that are
+// shared to the installed page.
 const CACHE = 'naqi-web-2';
 
 self.addEventListener('install', () => self.skipWaiting());
@@ -7,9 +8,25 @@ self.addEventListener('activate', e => e.waitUntil((async () => {
   await self.clients.claim();
 })()));
 
+// The files stay on the device: they wait in the browser's storage until the page takes them.
+async function receive(request) {
+  const data = await request.formData(), cache = await caches.open('naqi-shared');
+  for (const k of await cache.keys()) await cache.delete(k);
+  let n = 0;
+  for (const f of data.getAll('media')) {
+    if (!f || !f.size) continue;
+    await cache.put(new URL('shared-' + n++, self.registration.scope), new Response(f, {
+      headers: { 'content-type': f.type || 'application/octet-stream', 'x-name': encodeURIComponent(f.name || 'ملف ' + n) }
+    }));
+  }
+  return Response.redirect('./?shared=1', 303);
+}
+
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
-  if (u.origin !== location.origin || e.request.method !== 'GET') return;
+  if (u.origin !== location.origin) return;
+  if (e.request.method === 'POST' && u.pathname.endsWith('/share-target')) { e.respondWith(receive(e.request)); return; }
+  if (e.request.method !== 'GET') return;
   u.search = ''; u.hash = '';
   const url = u.href.replace(/index\.html$/, '');
   e.respondWith(caches.open(CACHE).then(async c => {

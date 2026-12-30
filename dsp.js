@@ -182,7 +182,7 @@ const AHEAD = RATE / 20, FADE = RATE / 50, SIZE_RING = 1 << 20, MASK = SIZE_RING
 export class Speech {
   constructor(live, meta) {
     this.live = live; this.meta = meta;
-    this.up = new Resampler(RATE, 48000); this.down = new Resampler(48000, RATE);
+    this.up = new Resampler(RATE, live.rate); this.down = new Resampler(live.rate, RATE);
     this.piece = new Float32Array(live.hop); this.fill = 0; this.drop = live.hop * (1 + LAG); this.still = 0;
   }
   async push(l, r) {

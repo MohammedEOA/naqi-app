@@ -8,24 +8,41 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0f7b5f">
 <style>
-  :root { color-scheme: light dark; --bg: #f3f7f5; --card: #fff; --ink: #10231d; --soft: #52665f; --g: #0f7b5f; --line: #b9cfc7; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #0e1613; --card: #16221e; --ink: #e8f1ed; --soft: #9db2aa; --g: #2aa381; --line: #31473f; } }
+  :root { color-scheme: light dark; --bg: #f3f7f5; --card: #fff; --ink: #10231d; --soft: #52665f; --g: #0f7b5f; --tint: #e2f1ec; --line: #b9cfc7; --bad: #a3322c; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0e1613; --card: #16221e; --ink: #e8f1ed; --soft: #9db2aa; --g: #2aa381; --tint: #173329; --line: #31473f; --bad: #ff9a92; } }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.8 "Segoe UI", Tahoma, sans-serif; }
-  main { max-width: 640px; margin: 0 auto; padding: 40px 18px; }
+  main { max-width: 640px; margin: 0 auto; padding: 32px 18px; }
   h1 { font-size: 40px; margin: 0; line-height: 1.3; }
   p { margin: 8px 0; }
   .soft { color: var(--soft); font-size: 15px; }
-  #drop { display: block; margin: 26px 0 14px; padding: 46px 20px; text-align: center; background: var(--card); border: 2px dashed var(--line); border-radius: 16px; cursor: pointer; }
+  fieldset { border: 0; padding: 0; margin: 22px 0 0; min-width: 0; }
+  legend { padding: 0; font-weight: 600; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+  .two label { position: relative; display: block; padding: 10px 14px; background: var(--card); border: 2px solid var(--line); border-radius: 14px; cursor: pointer; line-height: 1.5; }
+  .two input { position: absolute; opacity: 0; }
+  .two b { display: block; }
+  .two span { display: block; color: var(--soft); font-size: 14px; }
+  .two label:has(:checked) { border-color: var(--g); background: var(--tint); }
+  .two label:has(:focus-visible) { outline: 3px solid var(--ink); }
+  #drop { display: block; margin: 16px 0 14px; padding: 40px 20px; text-align: center; background: var(--card); border: 2px dashed var(--line); border-radius: 16px; cursor: pointer; overflow-wrap: anywhere; }
   #drop.over, #drop:focus-within { border-color: var(--g); }
   #drop strong { display: block; font-size: 20px; }
   #file { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  #chosen { margin: 0 0 14px; padding: 0; list-style: none; }
+  #chosen li { padding: 4px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; font-size: 15px; }
   button, .btn { display: block; width: 100%; padding: 13px; border: 0; border-radius: 12px; background: var(--g); color: #fff; font: inherit; font-weight: 600; text-align: center; text-decoration: none; cursor: pointer; }
   button:focus-visible, .btn:focus-visible { outline: 3px solid var(--ink); }
   button.plain { background: transparent; color: var(--soft); font-weight: 400; margin-top: 8px; }
+  button.second { background: transparent; color: var(--g); border: 2px solid var(--g); }
   #install { margin-bottom: 10px; }
   progress { width: 100%; height: 14px; accent-color: var(--g); }
-  video, audio { width: 100%; margin: 14px 0; border-radius: 12px; max-height: 60vh; }
+  article { margin: 18px 0; padding: 14px; background: var(--card); border-radius: 16px; }
+  article p { margin: 0; overflow-wrap: anywhere; font-weight: 600; }
+  article .bad { color: var(--bad); }
+  video, audio { width: 100%; margin: 12px 0; border-radius: 12px; max-height: 60vh; }
+  .row { display: flex; gap: 10px; }
+  .row > * { flex: 1; }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -33,34 +50,40 @@
 <main>
   <button id="install" hidden>ثبّت نقي كتطبيق</button>
   <section id="keeping" hidden>
-    <button id="keep">احفظها للعمل دون إنترنت (نحو 30 ميجابايت)</button>
+    <button id="keep">احفظها للعمل دون إنترنت</button>
     <progress id="keepbar" max="1" hidden></progress>
     <p class="soft" id="keepnote" role="status"></p>
   </section>
   <h1>نقي</h1>
-  <p>يحذف الموسيقى من الفيديو أو المقطع الصوتي، ويبقي الكلام والإنشاد. الصورة تبقى كما هي.</p>
+  <p>يحذف الموسيقى من الفيديو أو المقطع الصوتي، والصورة تبقى كما هي.</p>
   <p class="soft">ملفك لا يُرفع إلى أي خادم: المعالجة كلها داخل جهازك.</p>
 
+  <fieldset id="modes">
+    <legend>ماذا يبقى من الصوت؟</legend>
+    <div class="two">
+      <label><input type="radio" name="mode" value="voice" checked><b>كلام وإنشاد</b><span>تبقى الأناشيد</span></label>
+      <label><input type="radio" name="mode" value="speech"><b>كلام فقط</b><span>تُحذف الأناشيد أيضًا</span></label>
+    </div>
+    <p class="soft" id="modenote" hidden>للدروس والأخبار. قد تضعف بعض الكلمات.</p>
+  </fieldset>
+
   <label id="drop">
-    <strong id="name">اختر ملفًا أو اسحبه إلى هنا</strong>
+    <strong id="name" dir="auto">اختر ملفًا أو أكثر</strong>
     <span class="soft">فيديو أو صوت</span>
-    <input type="file" id="file" accept="video/*,audio/*,.mkv">
+    <input type="file" id="file" multiple accept="video/*,audio/*,.mkv">
   </label>
+  <ul id="chosen" hidden></ul>
   <button id="go" hidden>احذف الموسيقى</button>
 
   <section id="work" hidden>
+    <p class="soft" id="which"></p>
     <p id="step" role="status"></p>
     <progress id="bar" max="1"></progress>
     <p class="soft" id="left"></p>
     <button class="plain" id="cancel">إلغاء</button>
   </section>
 
-  <section id="result" hidden>
-    <p id="ready" role="status"></p>
-    <div id="preview"></div>
-    <a class="btn" id="save">احفظ الملف</a>
-    <button class="plain" id="again">ملف آخر</button>
-  </section>
+  <section id="results" aria-live="polite"></section>
 
   <p id="error" role="alert"></p>
   <p class="soft">يعمل على كروم وإيدج، وهو على الكمبيوتر أسرع من الجوال. لا تغلق الصفحة أثناء المعالجة. <a href="licences.txt">التراخيص</a></p>
