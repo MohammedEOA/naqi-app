@@ -43,6 +43,11 @@
   video, audio { width: 100%; margin: 12px 0; border-radius: 12px; max-height: 60vh; }
   .row { display: flex; gap: 10px; }
   .row > * { flex: 1; }
+  #fb { margin-top: 26px; }
+  #fbform, #fbdone { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 10px; }
+  #fb label { display: block; font-weight: 600; }
+  #fb textarea, #fb input { display: block; width: 100%; font: inherit; font-weight: 400; color: var(--ink); background: var(--bg); border: 2px solid var(--line); border-radius: 12px; padding: 12px; margin: 6px 0 12px; }
+  #fb .bad { color: var(--bad); }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -86,8 +91,22 @@
   <section id="results" aria-live="polite"></section>
 
   <p id="error" role="alert"></p>
+
+  <section id="fb">
+    <div id="fbdone" role="status" hidden><p><b>✓ وصلت رسالتك، شكرًا لك.</b></p></div>
+    <form id="fbform" novalidate hidden>
+      <label>رسالتك<textarea id="fbtext" rows="4" maxlength="2000" placeholder="ملاحظة أو استفسار أو مشكلة"></textarea></label>
+      <label>للرد عليك (اختياري)<input id="fbcontact" dir="auto" maxlength="120" autocomplete="on" placeholder="بريدك، أو رقمك مع مفتاح الدولة"></label>
+      <p id="fbnote" role="alert"></p>
+      <button id="fbsend">أرسل</button>
+      <p class="soft">يُرسل ما تكتبه هنا ونوع متصفحك فقط، ولا يُرفع أي ملف من ملفاتك.</p>
+    </form>
+    <button class="second" id="fbopen">ملاحظة أو استفسار</button>
+  </section>
+
   <p class="soft">يعمل على كروم وإيدج، وهو على الكمبيوتر أسرع من الجوال. لا تغلق الصفحة أثناء المعالجة. <a href="licences.txt">التراخيص</a></p>
 </main>
 <script type="module" src="app.js"></script>
+<script type="module" src="feedback.js"></script>
 </body>
 </html>

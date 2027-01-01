@@ -1,9 +1,11 @@
 // Made by tools/desktop/files.py.
 export const FILES = {
-  './': 5324,
+  './': 6691,
   'app.js': 12958,
   'clean.js': 10121,
+  'contact.js': 2325,
   'dsp.js': 13399,
+  'feedback.js': 1928,
   'icon-192.png': 4185,
   'icon-512.png': 7463,
   'icon-maskable.png': 10372,
