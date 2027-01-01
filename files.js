@@ -1,6 +1,6 @@
 // Made by tools/desktop/files.py.
 export const FILES = {
-  './': 6727,
+  './': 6682,
   'app.js': 12958,
   'clean.js': 10121,
   'contact.js': 2325,
