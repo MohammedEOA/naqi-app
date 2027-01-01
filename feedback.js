@@ -19,7 +19,7 @@ $('fbform').onsubmit = async e => {
   if (who.error) { say(who.error); $('fbcontact').focus(); return; }
   if (!who.value && !warned) {
     warned = true; $('fbsend').textContent = 'أرسل دون وسيلة رد';
-    say('لم تكتب بريدًا أو رقمًا، فلن نستطيع الرد عليك. اكتبه، أو اضغط الزر مرة أخرى للإرسال دونه.'); return;
+    say('لم تسجّل بريدًا أو رقم واتساب، فلن نستطيع الرد عليك. اكتبه، أو اضغط الزر مرة أخرى للإرسال دونه.'); return;
   }
   $('fbsend').disabled = true; say('يُرسل…', false);
   try {
